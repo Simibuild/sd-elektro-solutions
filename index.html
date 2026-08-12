@@ -64,6 +64,40 @@
 <style>
   html { scroll-behavior: smooth; }
   body { font-family: 'Inter', ui-sans-serif, system-ui, sans-serif; background:#F4F3F1; color:#1A1A1A; }
+
+  /* Scroll-Reveal-Animationen */
+  .reveal, .reveal-left, .reveal-right {
+    opacity: 0;
+    transition: opacity .7s ease, transform .7s ease;
+  }
+  .reveal { transform: translateY(28px); }
+  .reveal-left { transform: translateX(-40px); }
+  .reveal-right { transform: translateX(40px); }
+  .reveal.in, .reveal-left.in, .reveal-right.in { opacity: 1; transform: translate(0,0); }
+  .reveal-delay-1 { transition-delay: .1s; }
+  .reveal-delay-2 { transition-delay: .2s; }
+  .reveal-delay-3 { transition-delay: .3s; }
+  .reveal-delay-4 { transition-delay: .4s; }
+
+  /* Sanft schwebendes Hero-Bild */
+  @keyframes floaty { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+  .float-slow { animation: floaty 6s ease-in-out infinite; }
+
+  /* Bild-Zoom bei Hover in den Leistungs-Sektionen */
+  .img-zoom { overflow: hidden; }
+  .img-zoom img { transition: transform .5s ease; }
+  .img-zoom:hover img { transform: scale(1.05); }
+
+  /* Bewertungs-Slider */
+  #reviewTrack { transition: transform .5s ease; }
+  .review-dot { width: 8px; height: 8px; border-radius: 9999px; background: #E4E1DD; transition: background .3s ease, width .3s ease; }
+  .review-dot.active { background: #F5B700; width: 22px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal, .reveal-left, .reveal-right { opacity: 1 !important; transform: none !important; transition: none !important; }
+    .float-slow { animation: none !important; }
+    #reviewTrack { transition: none !important; }
+  }
 </style>
 </head>
 <body>
@@ -129,7 +163,7 @@
         </div>
         <p class="mt-4 text-sm text-primary-foreground/70">Kostenlos beraten lassen, telefonisch oder per Formular.</p>
       </div>
-      <div class="relative">
+      <div class="relative float-slow">
         <img src="https://www.sd-elektro-solutions.de/wp-content/uploads/go-x/u/48aab10c-ecd6-4922-ad62-2bb64c9ea6d9/l127,t0,w1537,h1024/image.webp"
              alt="Elektriker Meisterbetrieb SD Elektro Solutions bei Elektroinstallation am Sicherungskasten in Frankfurt am Main"
              class="w-full rounded-3xl object-cover shadow-elevated" width="1537" height="1024" loading="eager" />
@@ -142,21 +176,21 @@
     <div class="mx-auto max-w-6xl px-4 py-10">
       <h2 id="vertrauen" class="sr-only">Nachweise und Mitgliedschaften</h2>
       <div class="grid gap-4 sm:grid-cols-3">
-        <div class="flex items-center gap-4 rounded-2xl bg-white p-5 shadow-card">
+        <div class="reveal reveal-delay-1 flex items-center gap-4 rounded-2xl bg-white p-5 shadow-card">
           <i data-lucide="award" class="size-7 shrink-0 text-accent"></i>
           <div>
             <p class="text-sm font-semibold text-primary">Meisterbetrieb</p>
             <p class="text-xs text-muted-foreground">Elektrotechnikerhandwerk</p>
           </div>
         </div>
-        <div class="flex items-center gap-4 rounded-2xl bg-white p-5 shadow-card">
+        <div class="reveal reveal-delay-2 flex items-center gap-4 rounded-2xl bg-white p-5 shadow-card">
           <i data-lucide="building-2" class="size-7 shrink-0 text-accent"></i>
           <div>
             <p class="text-sm font-semibold text-primary">Handwerkskammer Frankfurt-Rhein-Main</p>
             <p class="text-xs text-muted-foreground">Mitgliedschaft</p>
           </div>
         </div>
-        <div class="flex items-center gap-4 rounded-2xl bg-white p-5 shadow-card">
+        <div class="reveal reveal-delay-3 flex items-center gap-4 rounded-2xl bg-white p-5 shadow-card">
           <i data-lucide="scroll-text" class="size-7 shrink-0 text-accent"></i>
           <div>
             <p class="text-sm font-semibold text-primary">Handelsregister</p>
@@ -178,10 +212,12 @@
 
     <!-- a. Elektroinstallation: Bild links, Text rechts -->
     <div class="mx-auto mt-14 grid max-w-6xl items-center gap-10 px-4 lg:grid-cols-2">
-      <img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?fm=jpg&q=80&w=1200&auto=format&fit=crop"
-           alt="Elektriker installiert eine Steckdose fachgerecht in Frankfurt am Main"
-           class="aspect-4/3 w-full rounded-3xl object-cover shadow-card" loading="lazy" />
-      <div>
+      <div class="reveal-left img-zoom overflow-hidden rounded-3xl shadow-card">
+        <img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?fm=jpg&q=80&w=1200&auto=format&fit=crop"
+             alt="Elektriker installiert eine Steckdose fachgerecht in Frankfurt am Main"
+             class="aspect-4/3 w-full object-cover" loading="lazy" />
+      </div>
+      <div class="reveal-right">
         <i data-lucide="plug-zap" class="size-8 text-accent"></i>
         <h3 class="mt-4 text-2xl font-bold text-primary">Elektroinstallation</h3>
         <p class="mt-3 text-muted-foreground">
@@ -194,7 +230,7 @@
 
     <!-- b. Wallbox, Solar, Heimspeicher: Text links, Bild rechts -->
     <div class="mx-auto mt-14 grid max-w-6xl items-center gap-10 px-4 lg:grid-cols-2">
-      <div class="lg:order-1">
+      <div class="reveal-left lg:order-1">
         <i data-lucide="sun" class="size-8 text-accent"></i>
         <h3 class="mt-4 text-2xl font-bold text-primary">Wallbox, Solar und Heimspeicher</h3>
         <p class="mt-3 text-muted-foreground">
@@ -202,17 +238,21 @@
           Solaranlagen für eine zukunftssichere Energieversorgung Ihres Zuhauses oder Betriebs.
         </p>
       </div>
-      <img src="https://images.unsplash.com/photo-1660330589257-813305a4a383?fm=jpg&q=80&w=1200&auto=format&fit=crop"
-           alt="Installation einer Solaranlage auf dem Dach für Heimspeicher und Wallbox in Frankfurt am Main"
-           class="aspect-4/3 w-full rounded-3xl object-cover shadow-card lg:order-2" loading="lazy" />
+      <div class="reveal-right img-zoom overflow-hidden rounded-3xl shadow-card lg:order-2">
+        <img src="https://images.unsplash.com/photo-1660330589257-813305a4a383?fm=jpg&q=80&w=1200&auto=format&fit=crop"
+             alt="Installation einer Solaranlage auf dem Dach für Heimspeicher und Wallbox in Frankfurt am Main"
+             class="aspect-4/3 w-full object-cover" loading="lazy" />
+      </div>
     </div>
 
     <!-- c. Kundendienst und Wartung: Bild links, Text rechts -->
     <div class="mx-auto mt-14 grid max-w-6xl items-center gap-10 px-4 lg:grid-cols-2">
-      <img src="https://images.unsplash.com/photo-1615774925655-a0e97fc85c14?fm=jpg&q=80&w=1200&auto=format&fit=crop"
-           alt="Elektriker prüft Elektroanlage mit Multimeter im Rahmen des Kundendienstes"
-           class="aspect-4/3 w-full rounded-3xl object-cover shadow-card" loading="lazy" />
-      <div>
+      <div class="reveal-left img-zoom overflow-hidden rounded-3xl shadow-card">
+        <img src="https://images.unsplash.com/photo-1615774925655-a0e97fc85c14?fm=jpg&q=80&w=1200&auto=format&fit=crop"
+             alt="Elektriker prüft Elektroanlage mit Multimeter im Rahmen des Kundendienstes"
+             class="aspect-4/3 w-full object-cover" loading="lazy" />
+      </div>
+      <div class="reveal-right">
         <i data-lucide="wrench" class="size-8 text-accent"></i>
         <h3 class="mt-4 text-2xl font-bold text-primary">Kundendienst und Wartung</h3>
         <p class="mt-3 text-muted-foreground">
@@ -239,22 +279,22 @@
         Projektfotos folgen in Kürze. Diese Galerie befindet sich noch in Vorbereitung.
       </p>
       <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        <div class="flex aspect-4/3 flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-border bg-white p-6 text-center">
+        <div class="reveal reveal-delay-1 flex aspect-4/3 flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-border bg-white p-6 text-center">
           <i data-lucide="image" class="size-8 text-muted-foreground"></i>
           <p class="text-sm font-medium text-primary">Projektfoto folgt in Kürze</p>
           <p class="text-xs text-muted-foreground">Platzhalter, in Vorbereitung</p>
         </div>
-        <div class="flex aspect-4/3 flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-border bg-white p-6 text-center">
+        <div class="reveal reveal-delay-2 flex aspect-4/3 flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-border bg-white p-6 text-center">
           <i data-lucide="image" class="size-8 text-muted-foreground"></i>
           <p class="text-sm font-medium text-primary">Projektfoto folgt in Kürze</p>
           <p class="text-xs text-muted-foreground">Platzhalter, in Vorbereitung</p>
         </div>
-        <div class="flex aspect-4/3 flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-border bg-white p-6 text-center">
+        <div class="reveal reveal-delay-3 flex aspect-4/3 flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-border bg-white p-6 text-center">
           <i data-lucide="image" class="size-8 text-muted-foreground"></i>
           <p class="text-sm font-medium text-primary">Projektfoto folgt in Kürze</p>
           <p class="text-xs text-muted-foreground">Platzhalter, in Vorbereitung</p>
         </div>
-        <div class="flex aspect-4/3 flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-border bg-white p-6 text-center">
+        <div class="reveal reveal-delay-4 flex aspect-4/3 flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-border bg-white p-6 text-center">
           <i data-lucide="image" class="size-8 text-muted-foreground"></i>
           <p class="text-sm font-medium text-primary">Projektfoto folgt in Kürze</p>
           <p class="text-xs text-muted-foreground">Platzhalter, in Vorbereitung</p>
@@ -265,7 +305,7 @@
 
   <!-- 5. CTA -->
   <section class="bg-accent py-14 text-accent-foreground">
-    <div class="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-4 md:flex-row md:items-center">
+    <div class="reveal mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-4 md:flex-row md:items-center">
       <div>
         <h2 class="text-2xl font-bold sm:text-3xl">Ihr zuverlässiger Partner für Elektroservices</h2>
         <p class="mt-2 text-sm sm:text-base">Rufen Sie uns an oder senden Sie uns Ihre Anfrage. Wir melden uns zeitnah zurück.</p>
@@ -282,7 +322,7 @@
   <!-- 6. Über uns -->
   <section id="ueber-uns" class="scroll-mt-20 py-16 sm:py-20">
     <div class="mx-auto grid max-w-6xl gap-10 px-4 lg:grid-cols-2">
-      <div>
+      <div class="reveal-left">
         <h2 class="text-2xl font-bold text-primary sm:text-3xl">Über SD Elektro Solutions GmbH</h2>
         <p class="mt-4 text-muted-foreground">
           Wir sind Ihre Anlaufstelle für alle Elektrobedürfnisse in Frankfurt am Main und Umgebung.
@@ -295,20 +335,20 @@
           verständlich, was wir tun. Unser Standort ist die Hoherodskopfstraße 3 in 60435 Frankfurt am Main.
         </p>
       </div>
-      <ul class="grid gap-4 self-start">
-        <li class="flex items-start gap-3 rounded-2xl bg-muted p-5 shadow-card">
+      <ul class="reveal-right grid gap-4 self-start">
+        <li class="flex items-start gap-3 rounded-2xl bg-muted p-5 shadow-card transition-transform duration-300 hover:-translate-y-1 hover:shadow-elevated">
           <i data-lucide="check-circle-2" class="mt-0.5 size-5 shrink-0 text-accent"></i>
           <span class="text-sm text-foreground">Meisterbetrieb der Handwerkskammer Frankfurt-Rhein-Main</span>
         </li>
-        <li class="flex items-start gap-3 rounded-2xl bg-muted p-5 shadow-card">
+        <li class="flex items-start gap-3 rounded-2xl bg-muted p-5 shadow-card transition-transform duration-300 hover:-translate-y-1 hover:shadow-elevated">
           <i data-lucide="check-circle-2" class="mt-0.5 size-5 shrink-0 text-accent"></i>
           <span class="text-sm text-foreground">Junges, engagiertes Team mit moderner Ausstattung</span>
         </li>
-        <li class="flex items-start gap-3 rounded-2xl bg-muted p-5 shadow-card">
+        <li class="flex items-start gap-3 rounded-2xl bg-muted p-5 shadow-card transition-transform duration-300 hover:-translate-y-1 hover:shadow-elevated">
           <i data-lucide="check-circle-2" class="mt-0.5 size-5 shrink-0 text-accent"></i>
           <span class="text-sm text-foreground">Feste Ansprechpartner von der Beratung bis zur Abnahme</span>
         </li>
-        <li class="flex items-start gap-3 rounded-2xl bg-muted p-5 shadow-card">
+        <li class="flex items-start gap-3 rounded-2xl bg-muted p-5 shadow-card transition-transform duration-300 hover:-translate-y-1 hover:shadow-elevated">
           <i data-lucide="check-circle-2" class="mt-0.5 size-5 shrink-0 text-accent"></i>
           <span class="text-sm text-foreground">Einsatzgebiet Frankfurt am Main und Umgebung</span>
         </li>
@@ -319,7 +359,7 @@
   <!-- 7. Karriere: eigene, vollwertige Sektion -->
   <section id="karriere" class="scroll-mt-20 bg-primary py-16 text-primary-foreground sm:py-20">
     <div class="mx-auto grid max-w-6xl items-center gap-10 px-4 lg:grid-cols-2">
-      <div>
+      <div class="reveal-left">
         <p class="text-sm font-semibold uppercase tracking-widest text-accent">Karriere</p>
         <h2 class="mt-3 text-2xl font-bold sm:text-3xl">Werde Teil unseres Teams</h2>
         <p class="mt-4 max-w-xl text-primary-foreground/85">
@@ -349,44 +389,72 @@
           Offene Stellen ansehen
         </a>
       </div>
-      <img src="https://images.unsplash.com/photo-1773844389459-110d2b5e18e2?fm=jpg&q=80&w=1200&auto=format&fit=crop"
-           alt="Junges Handwerker-Team bei der Arbeit, Karriere bei SD Elektro Solutions in Frankfurt am Main"
-           class="aspect-4/3 w-full rounded-3xl object-cover shadow-elevated" loading="lazy" />
+      <div class="reveal-right img-zoom overflow-hidden rounded-3xl shadow-elevated">
+        <img src="https://images.unsplash.com/photo-1773844389459-110d2b5e18e2?fm=jpg&q=80&w=1200&auto=format&fit=crop"
+             alt="Junges Handwerker-Team bei der Arbeit, Karriere bei SD Elektro Solutions in Frankfurt am Main"
+             class="aspect-4/3 w-full object-cover" loading="lazy" />
+      </div>
     </div>
   </section>
 
   <!-- 8. Google Bewertungen -->
   <section aria-labelledby="bewertungen" class="bg-muted py-16 sm:py-20">
-    <div class="mx-auto max-w-6xl px-4 text-center">
+    <div class="reveal mx-auto max-w-6xl px-4 text-center">
       <h2 id="bewertungen" class="text-2xl font-bold text-primary sm:text-3xl">Bewertungen bei Google</h2>
       <p class="mx-auto mt-4 max-w-xl rounded-full border border-accent/40 bg-accent/15 px-4 py-2 text-xs font-semibold uppercase tracking-wide text-primary">
         Beispielhafte Bewertungen zur Veranschaulichung, echte Google-Bewertungen folgen in Kürze
       </p>
 
-      <div class="mt-10 grid gap-5 text-left sm:grid-cols-3">
-        <div class="relative rounded-3xl bg-white p-6 shadow-card">
-          <span class="absolute right-4 top-4 rounded-full bg-muted px-2 py-1 text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">Beispiel</span>
-          <div class="flex gap-1 text-accent">
-            <i data-lucide="star" class="size-4 fill-current"></i><i data-lucide="star" class="size-4 fill-current"></i><i data-lucide="star" class="size-4 fill-current"></i><i data-lucide="star" class="size-4 fill-current"></i><i data-lucide="star" class="size-4 fill-current"></i>
+      <!-- Bewertungs-Slider -->
+      <div class="relative mx-auto mt-10 max-w-xl">
+        <div class="overflow-hidden rounded-3xl">
+          <div id="reviewTrack" class="flex">
+            <div class="w-full shrink-0 px-1">
+              <div class="relative rounded-3xl bg-white p-6 text-left shadow-card">
+                <span class="absolute right-4 top-4 rounded-full bg-muted px-2 py-1 text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">Beispiel</span>
+                <div class="flex gap-1 text-accent">
+                  <i data-lucide="star" class="size-4 fill-current"></i><i data-lucide="star" class="size-4 fill-current"></i><i data-lucide="star" class="size-4 fill-current"></i><i data-lucide="star" class="size-4 fill-current"></i><i data-lucide="star" class="size-4 fill-current"></i>
+                </div>
+                <p class="mt-4 text-sm text-foreground">„Schnelle und saubere Elektroinstallation in unserer neuen Wohnung. Alles wie besprochen umgesetzt.“</p>
+                <p class="mt-4 text-sm font-semibold text-primary">Max Mustermann</p>
+              </div>
+            </div>
+            <div class="w-full shrink-0 px-1">
+              <div class="relative rounded-3xl bg-white p-6 text-left shadow-card">
+                <span class="absolute right-4 top-4 rounded-full bg-muted px-2 py-1 text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">Beispiel</span>
+                <div class="flex gap-1 text-accent">
+                  <i data-lucide="star" class="size-4 fill-current"></i><i data-lucide="star" class="size-4 fill-current"></i><i data-lucide="star" class="size-4 fill-current"></i><i data-lucide="star" class="size-4 fill-current"></i><i data-lucide="star" class="size-4 fill-current"></i>
+                </div>
+                <p class="mt-4 text-sm text-foreground">„Unsere Wallbox wurde professionell installiert. Freundliches Team und klare Kommunikation.“</p>
+                <p class="mt-4 text-sm font-semibold text-primary">Anna Beispiel</p>
+              </div>
+            </div>
+            <div class="w-full shrink-0 px-1">
+              <div class="relative rounded-3xl bg-white p-6 text-left shadow-card">
+                <span class="absolute right-4 top-4 rounded-full bg-muted px-2 py-1 text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">Beispiel</span>
+                <div class="flex gap-1 text-accent">
+                  <i data-lucide="star" class="size-4 fill-current"></i><i data-lucide="star" class="size-4 fill-current"></i><i data-lucide="star" class="size-4 fill-current"></i><i data-lucide="star" class="size-4 fill-current"></i><i data-lucide="star" class="size-4 fill-current"></i>
+                </div>
+                <p class="mt-4 text-sm text-foreground">„Zuverlässiger Kundendienst bei einer Störung. Schnell vor Ort und fair beraten.“</p>
+                <p class="mt-4 text-sm font-semibold text-primary">Familie Musterfrau</p>
+              </div>
+            </div>
           </div>
-          <p class="mt-4 text-sm text-foreground">„Schnelle und saubere Elektroinstallation in unserer neuen Wohnung. Alles wie besprochen umgesetzt.“</p>
-          <p class="mt-4 text-sm font-semibold text-primary">Max Mustermann</p>
         </div>
-        <div class="relative rounded-3xl bg-white p-6 shadow-card">
-          <span class="absolute right-4 top-4 rounded-full bg-muted px-2 py-1 text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">Beispiel</span>
-          <div class="flex gap-1 text-accent">
-            <i data-lucide="star" class="size-4 fill-current"></i><i data-lucide="star" class="size-4 fill-current"></i><i data-lucide="star" class="size-4 fill-current"></i><i data-lucide="star" class="size-4 fill-current"></i><i data-lucide="star" class="size-4 fill-current"></i>
-          </div>
-          <p class="mt-4 text-sm text-foreground">„Unsere Wallbox wurde professionell installiert. Freundliches Team und klare Kommunikation.“</p>
-          <p class="mt-4 text-sm font-semibold text-primary">Anna Beispiel</p>
-        </div>
-        <div class="relative rounded-3xl bg-white p-6 shadow-card">
-          <span class="absolute right-4 top-4 rounded-full bg-muted px-2 py-1 text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">Beispiel</span>
-          <div class="flex gap-1 text-accent">
-            <i data-lucide="star" class="size-4 fill-current"></i><i data-lucide="star" class="size-4 fill-current"></i><i data-lucide="star" class="size-4 fill-current"></i><i data-lucide="star" class="size-4 fill-current"></i><i data-lucide="star" class="size-4 fill-current"></i>
-          </div>
-          <p class="mt-4 text-sm text-foreground">„Zuverlässiger Kundendienst bei einer Störung. Schnell vor Ort und fair beraten.“</p>
-          <p class="mt-4 text-sm font-semibold text-primary">Familie Musterfrau</p>
+
+        <button type="button" id="reviewPrev" aria-label="Vorherige Bewertung"
+                class="absolute left-0 top-1/2 -translate-x-4 -translate-y-1/2 inline-flex size-9 items-center justify-center rounded-full bg-white text-primary shadow-card hover:bg-primary hover:text-primary-foreground">
+          <i data-lucide="chevron-left" class="size-5"></i>
+        </button>
+        <button type="button" id="reviewNext" aria-label="Nächste Bewertung"
+                class="absolute right-0 top-1/2 translate-x-4 -translate-y-1/2 inline-flex size-9 items-center justify-center rounded-full bg-white text-primary shadow-card hover:bg-primary hover:text-primary-foreground">
+          <i data-lucide="chevron-right" class="size-5"></i>
+        </button>
+
+        <div id="reviewDots" class="mt-6 flex items-center justify-center gap-2">
+          <button type="button" class="review-dot active" aria-label="Bewertung 1 anzeigen"></button>
+          <button type="button" class="review-dot" aria-label="Bewertung 2 anzeigen"></button>
+          <button type="button" class="review-dot" aria-label="Bewertung 3 anzeigen"></button>
         </div>
       </div>
 
@@ -403,7 +471,7 @@
     <div class="mx-auto max-w-6xl px-4">
       <h2 class="text-2xl font-bold text-primary sm:text-3xl">Kontakt zum Elektriker in Frankfurt am Main</h2>
       <div class="mt-10 grid gap-10 lg:grid-cols-2">
-        <form id="contact-form" class="grid gap-5 rounded-3xl bg-muted p-6 shadow-card sm:grid-cols-2">
+        <form id="contact-form" class="reveal-left grid gap-5 rounded-3xl bg-muted p-6 shadow-card sm:grid-cols-2">
           <div class="grid gap-2">
             <label for="c-name" class="text-sm font-medium">Name</label>
             <input id="c-name" name="name" required autocomplete="name" class="h-10 rounded-md border border-input bg-white px-3 text-sm" />
@@ -430,7 +498,7 @@
           </div>
         </form>
 
-        <div class="grid content-start gap-5">
+        <div class="reveal-right grid content-start gap-5">
           <div class="rounded-3xl bg-muted p-6 shadow-card">
             <h3 class="text-lg font-semibold text-primary">Kontaktdaten</h3>
             <ul class="mt-4 space-y-3 text-sm">
@@ -509,6 +577,67 @@
     e.preventDefault();
     document.getElementById('contact-sent').classList.remove('hidden');
   });
+
+  // Scroll-Reveal-Animationen
+  var revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+  if ('IntersectionObserver' in window) {
+    var revealObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    revealEls.forEach(function (el) { revealObserver.observe(el); });
+  } else {
+    revealEls.forEach(function (el) { el.classList.add('in'); });
+  }
+
+  // Bewertungs-Slider
+  (function () {
+    var track = document.getElementById('reviewTrack');
+    if (!track) return;
+    var slides = track.children.length;
+    var dots = Array.prototype.slice.call(document.querySelectorAll('#reviewDots .review-dot'));
+    var index = 0;
+    var autoplayTimer;
+
+    function goTo(i) {
+      index = (i + slides) % slides;
+      track.style.transform = 'translateX(-' + (index * 100) + '%)';
+      dots.forEach(function (d, di) { d.classList.toggle('active', di === index); });
+    }
+    function startAutoplay() {
+      autoplayTimer = setInterval(function () { goTo(index + 1); }, 6000);
+    }
+    function stopAutoplay() {
+      clearInterval(autoplayTimer);
+    }
+
+    document.getElementById('reviewPrev').addEventListener('click', function () { goTo(index - 1); stopAutoplay(); startAutoplay(); });
+    document.getElementById('reviewNext').addEventListener('click', function () { goTo(index + 1); stopAutoplay(); startAutoplay(); });
+    dots.forEach(function (d, di) { d.addEventListener('click', function () { goTo(di); stopAutoplay(); startAutoplay(); }); });
+
+    var sliderWrap = track.closest('.relative');
+    sliderWrap.addEventListener('mouseenter', stopAutoplay);
+    sliderWrap.addEventListener('mouseleave', startAutoplay);
+
+    // Touch-Swipe
+    var startX = null;
+    track.addEventListener('touchstart', function (e) { startX = e.touches[0].clientX; }, { passive: true });
+    track.addEventListener('touchend', function (e) {
+      if (startX === null) return;
+      var diff = e.changedTouches[0].clientX - startX;
+      if (diff > 40) goTo(index - 1);
+      else if (diff < -40) goTo(index + 1);
+      startX = null;
+      stopAutoplay(); startAutoplay();
+    });
+
+    goTo(0);
+    startAutoplay();
+  })();
 </script>
 </body>
 </html>
